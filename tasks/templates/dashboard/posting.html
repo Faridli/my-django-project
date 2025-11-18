@@ -1,0 +1,101 @@
+{% load static %}
+{% load dict_extras %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Posting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+    <h1 class="text-3xl text-center font-bold mb-8">
+        <span class="bg-green-400 px-4 py-2 inline-block rounded">
+           Pending Posting
+        </span>
+    </h1>
+
+    <!-- Pending Members -->
+    {% if members %}
+    <h2 class="text-2xl font-bold text-center mb-4">Pending Posting</h2>
+    <div class="overflow-x-auto shadow rounded-lg bg-white">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-amber-400">
+                <tr>
+                    <th class="px-4 py-2 text-center">Ser</th>
+                    <th class="px-4 py-2 text-center">No</th>
+                    <th class="px-4 py-2 text-left">Name</th>
+                    <th class="px-4 py-2 text-center">Rank</th>
+                    <th class="px-4 py-2 text-center">Phone</th>
+                    <th class="px-4 py-2 text-left">Company_Name</th>
+                    <th class="px-4 py-2 text-center">Send</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for member in members %}
+                <tr class="hover:bg-green-500">
+                    <td class="px-4 py-2 text-center">{{ forloop.counter }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.no }}</td>
+                    <td class="px-4 py-2">{{ member.name }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.rank }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.phone }}</td>
+                    <td class="px-4 py-2">
+                        <form method="post" class="flex items-center space-x-2">
+                            {% csrf_token %}
+                            {% with form=forms_dict|get_item:member.id %}
+                                {{ form.company }}
+                            {% endwith %}
+                            <input type="hidden" name="member_id" value="{{ member.id }}">
+                    </td>
+                    <td class="px-4 py-2 text-center">
+                            <button type="submit"
+                                class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+                                onclick="return confirm('Are you sure you want to posting now?')">
+                                Send
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <!-- Already Posted Members -->
+    {% if posted_members %}
+    <h2 class="text-2xl font-bold text-center mt-10 mb-4">Posting Members</h2>
+    <div class="flex justify-center mt-6"> 
+         <div class="overflow-x-auto shadow rounded-lg bg-white">
+        <table class="divide-y divide-gray-200">
+            <thead class="bg-amber-400 text-sm-semibold">
+                <tr>
+                    <th class="px-4 py-2 text-center">Ser</th>
+                    <th class="px-4 py-2 text-center">No</th>
+                    <th class="px-4 py-2 text-left">Name</th>
+                    <th class="px-4 py-2 text-center">Rank</th>
+                    <th class="px-4 py-2 text-center">Phone</th>
+                    <th class="px-4 py-2 text-left">Company</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for member in posted_members %}
+                <tr class="hover:bg-green-400">
+                    <td class="px-4 py-2 text-center">{{ forloop.counter }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.no }}</td>
+                    <td class="px-4 py-2">{{ member.name }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.rank }}</td>
+                    <td class="px-4 py-2 text-center">{{ member.phone }}</td>
+                    <td class="px-4 py-2">{{ member.company.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+   
+        </div>
+    </div>
+    {% endif %}
+
+</body>
+</html>

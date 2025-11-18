@@ -1,0 +1,87 @@
+{% load widget_tweaks %}
+
+<form id="edit-member-form-{{ member.id }}" method="POST" class="space-y-4">
+    {% csrf_token %}
+
+    <!-- Member No -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">No</label>
+        {{ form.no|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.no.errors %}
+            <span class="text-red-600 text-sm">{{ form.no.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Name -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Name</label>
+        {{ form.name|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.name.errors %}
+            <span class="text-red-600 text-sm">{{ form.name.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Rank -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Rank</label>
+        {{ form.rank|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.rank.errors %}
+            <span class="text-red-600 text-sm">{{ form.rank.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Force -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Force</label>
+        {{ form.force|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.force.errors %}
+            <span class="text-red-600 text-sm">{{ form.force.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Joining Date -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Join in RAB</label>
+        {{ form.joining_date|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.joining_date.errors %}
+            <span class="text-red-600 text-sm">{{ form.joining_date.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- NID -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">NID</label>
+        {{ form.nid|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.nid.errors %}
+            <span class="text-red-600 text-sm">{{ form.nid.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Email -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Email</label>
+        {{ form.email|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.email.errors %}
+            <span class="text-red-600 text-sm">{{ form.email.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Phone -->
+    <div class="flex flex-col gap-2">
+        <label class="font-semibold text-gray-700">Phone</label>
+        {{ form.phone|add_class:"px-4 py-2 border border-amber-300 rounded-md focus:ring-2 focus:ring-amber-400 focus:outline-none" }}
+        {% if form.phone.errors %}
+            <span class="text-red-600 text-sm">{{ form.phone.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex gap-3 mt-4 justify-end">
+        <button type="submit" class="px-4 py-2 bg-amber-600 text-white rounded-md shadow hover:bg-amber-700">
+            💾 Save
+        </button>
+        <button type="button" class="px-4 py-2 bg-gray-400 text-white rounded-md shadow hover:bg-gray-500" onclick="closeModal({{ member.id }})">
+            ❌ Cancel
+        </button>
+    </div>
+</form>
